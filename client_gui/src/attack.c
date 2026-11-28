@@ -28,15 +28,16 @@ int	parse_attack_response(const char *response, int *attacker_hp,
 	return (0);
 }
 
-static void	death(t_game *game, char *buf)
+static int	death(t_game *game, char *buf)
 {
 	if (strstr(buf, "You died"))
 	{
 		client_send(game->manager->client, "STATUS\n");
 		game->state = GAME_WAIT_RESPAWN;
 		show_notification(game, "You died, respawning at Village Square.");
-		return ;
+		return (1);
 	}
+	return (0);
 }
 
 void	handle_damage(t_game *game, int attacker_hp, int target_hp, int damage)
@@ -71,6 +72,6 @@ void	attack_state(t_game *game, char *buf)
 		return ;
 	}
 	handle_damage(game, attacker_hp, target_hp, damage);
-	death(game, buf);
-	game->state = GAME_IDLE;
+	if (!death(game, buf))
+		game->state = GAME_IDLE;
 }
