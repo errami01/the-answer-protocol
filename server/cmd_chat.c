@@ -6,7 +6,7 @@
 /*   By: aberrami <aberrami@student.42prague.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 21:19:15 by aberrami          #+#    #+#             */
-/*   Updated: 2026/11/13 21:00:26 by aberrami         ###   ########.fr       */
+/*   Updated: 2026/11/29 12:17:41 by aberrami         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,12 @@ static void	process_chat(t_player *p, char *scope, char *msg_text, t_world *w)
 				evt, sizeof(evt), "EVT GROUP CHAT %s %s\n", p->name, msg_text);
 			broadcast_group(w, p->group_id, evt, p->fd);
 		}
+	}
+	else
+	{
+		write(p->fd, "ERR 400 INVALID_CHAT_ARG\n", 25);
+		log_event("WARN", p->name, "ERR 400 INVALID_CHAT_ARG", NULL);
+		return ;
 	}
 	write(p->fd, "OK\n", 3);
 }

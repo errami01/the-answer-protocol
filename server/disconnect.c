@@ -6,7 +6,7 @@
 /*   By: aberrami <aberrami@student.42prague.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 11:08:20 by aberrami          #+#    #+#             */
-/*   Updated: 2026/11/27 23:31:02 by aberrami         ###   ########.fr       */
+/*   Updated: 2026/11/29 12:06:42 by aberrami         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ static void	log_discon(t_player *p, char *msg)
 		user = p->name;
 	snprintf(msg, 100, "Player %s disconnected", user);
 	msg[strlen(msg)-1] = '\0';
-	printf("%s\n", msg);
 	if (!p->name)
 		user = "SYSTEM";
 	log_event("INFO", user, msg, p->ip);

@@ -6,7 +6,7 @@
 /*   By: aberrami <aberrami@student.42prague.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 20:11:47 by aberrami          #+#    #+#             */
-/*   Updated: 2026/11/27 23:30:17 by aberrami         ###   ########.fr       */
+/*   Updated: 2026/11/29 13:16:01 by aberrami         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static int	handle_conn_msg(struct pollfd *fds, int i, char *buf,
 	if (p->name)
 		name = world->players[i].name;
 	log_event("INFO", name, buf, NULL);
-	if (strncasecmp(buf, "QUIT", 4) == 0)
+	if (p->name && strncasecmp(buf, "QUIT", 4) == 0)
 		return (cmd_quit(fds, i, world));
 	else if (!p->name && strncasecmp(buf, "CONNECT ", 8) == 0)
 		return (cmd_connect(fds, i, buf, world));
