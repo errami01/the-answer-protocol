@@ -1,0 +1,2 @@
+leak:libGL
+leak:libX11

@@ -40,7 +40,7 @@ run-client:
 	./client_app localhost 4242
 
 run-client-gui:
-	./client_app_gui 127.0.0.1 4242
+	LSAN_OPTIONS=suppressions=lsan.supp ./client_app_gui 127.0.0.1 4242
 
 lint:
 	norminette $(LINT_DIR)
